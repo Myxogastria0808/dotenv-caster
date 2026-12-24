@@ -1,6 +1,6 @@
 {
   "name": "dotenv-caster",
-  "version": "2.2.8",
+  "version": "2.2.9",
   "description": "This package is a tiny package that converts `string | undefined` to certain `primitive types`.",
   "keywords": [
     ".env",
