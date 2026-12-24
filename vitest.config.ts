@@ -33,7 +33,8 @@ export default defineConfig({
       ],
     },
     // @vitest/ui
-    reporters: ["default", "html"],
+    // docs.yaml publishes ./html (Vitest 5 writes to .vitest by default)
+    reporters: ["default", ["html", { outputDir: "html" }]],
   },
 });
 
