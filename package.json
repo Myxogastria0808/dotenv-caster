@@ -43,7 +43,7 @@
     "pub": "npm publish --access=public",
     "unpub": "npm unpublish  dotenv-caster@${npm_config_v}",
     "build": "tsup",
-    "typedoc": "npx typedoc",
+    "typedoc": "typedoc",
     "test": "vitest run --typecheck",
     "coverage": "vitest run --coverage --typecheck",
     "ui": "vitest run --ui --typecheck"
