@@ -16,7 +16,7 @@ dotenv-caster is a TypeScript library that converts `string | undefined` (from `
 - **Generate docs:** `pnpm run typedoc`
 - **Format:** Prettier (config in `.prettierrc`)
 
-Package manager is **pnpm** (v10.33.0). Nix flake provides the dev shell (nodejs + corepack).
+Package manager is **pnpm** (version pinned by `packageManager` in `package.json`). Nix flake provides the dev shell (nodejs + corepack).
 
 ## Architecture
 
@@ -31,3 +31,5 @@ Single-package library (not a monorepo).
 ## CI/CD
 
 GitHub Actions runs tests via Nix dev shell on push to main and PRs. A separate workflow builds TypeDoc, Vitest UI reports, and coverage, then deploys to GitHub Pages.
+
+Renovate automerges updates, and `release.yaml` publishes to npm after a manual approval. The policy, its reasons and the required settings are in [.github/WORKFLOW.md](.github/WORKFLOW.md). Read it before changing `renovate.json`, `pnpm-workspace.yaml` or anything in `.github/workflows/`, and keep it in sync with those files.
