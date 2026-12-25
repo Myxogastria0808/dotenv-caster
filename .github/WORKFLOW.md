@@ -8,7 +8,7 @@ Dependency updates are merged automatically. When the version in `package.json` 
 2. The [`test` workflow](workflows/test.yaml) runs the tests and the build, and generates TypeDoc and the test reports.
 3. Renovate merges the pull request if `test` passes. This includes major updates.
 4. On `main`, if the version in `package.json` is not on npm yet, the [`release` workflow](workflows/release.yaml) tests and builds the package, and shows the difference to the published version in its run summary.
-5. A maintainer checks the difference and approves the `npm` deployment in that run. The workflow then publishes to npm and creates the GitHub release.
+5. A maintainer checks the difference and approves the `npm` deployment in that run. Discord gets a message with the link when the approval is due. The workflow then publishes to npm and creates the GitHub release.
 
 ## When updates are merged
 
@@ -56,7 +56,9 @@ Renaming the workflow file or the environment breaks publishing until this is ch
 
 **Dependabot alerts.** Enabled, because Renovate reads them to find security fixes. Dependabot itself does not open pull requests.
 
-**Secrets.** None are stored. The code of the dependencies never runs in the job which can publish.
+**Discord.** The secret `DISCORD_WEBHOOK_URL` is the webhook URL without `/github` at the end. The webhook in the repository settings cannot announce pending approvals, because Discord does not support that event. Without the secret, releases work but are not announced.
+
+**Secrets.** Only `DISCORD_WEBHOOK_URL` is stored, and only the `notify` job gets it. The code of the dependencies never runs in that job or in the job which can publish.
 
 ## If a release fails
 
