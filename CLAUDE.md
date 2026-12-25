@@ -32,4 +32,4 @@ Single-package library (not a monorepo).
 
 GitHub Actions runs tests via Nix dev shell on push to main and PRs. A separate workflow builds TypeDoc, Vitest UI reports, and coverage, then deploys to GitHub Pages.
 
-Renovate automerges updates, and `release.yaml` publishes to npm after a manual approval. The policy, its reasons and the required settings are in [MAINTENANCE.md](MAINTENANCE.md). Read it before changing `renovate.json`, `pnpm-workspace.yaml` or anything in `.github/workflows/`, and keep it in sync with those files.
+Renovate automerges updates, and `release.yaml` publishes to npm after a manual approval. The policy, its reasons and the required settings are in [.github/WORKFLOW.md](.github/WORKFLOW.md). Read it before changing `renovate.json`, `pnpm-workspace.yaml` or anything in `.github/workflows/`, and keep it in sync with those files.
