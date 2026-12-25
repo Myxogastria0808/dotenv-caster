@@ -32,6 +32,12 @@ If `test` fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, rerun the job onc
 
 Security fixes skip the waiting period, so a compromised fix could be merged. The approval before publishing keeps it from reaching users.
 
+## Updates of `flake.lock`
+
+The [`flake-update` workflow](workflows/flake-update.yaml) runs `nix flake update` every Wednesday, separately from Renovate. It pushes the update to the branch `flake-update`, runs the `test` workflow there, and pushes the commit to `main` only if the tests pass. There is no pull request and no release. If it fails, `main` stays as it is and the next run tries again.
+
+There is no waiting period for these updates. The job which can publish does not use Nix.
+
 ## Release by hand
 
 Change the version in `package.json` and push it to `main`. Then approve the release as above. Do not run `npm publish` or create the tag or the release yourself: the workflow skips a version which is already on npm.
