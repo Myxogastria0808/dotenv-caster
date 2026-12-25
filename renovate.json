@@ -9,6 +9,7 @@
   "automergeSchedule": ["* * * * 6"],
   "platformAutomerge": false,
   "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "internalChecksFilter": "strict",
   "lockFileMaintenance": { "enabled": true },
   "osvVulnerabilityAlerts": true,

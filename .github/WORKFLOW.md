@@ -26,6 +26,8 @@ Dependency updates are merged automatically. When the version in `package.json` 
 
 [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) makes pnpm refuse versions younger than 3 days, including transitive packages. Renovate adds security fixes to `minimumReleaseAgeExclude`, so they can be installed immediately.
 
+When Renovate updates `pnpm-lock.yaml`, it passes its own 7 days to pnpm (`minimumReleaseAgePackageManagerSync` in `renovate.json`). Without that option, the weekly refresh would wait forever, because Renovate has no publication date to check for it.
+
 If `test` fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, rerun the job once the version is old enough, or use an older version. Do not relax the setting.
 
 Security fixes skip the waiting period, so a compromised fix could be merged. The approval before publishing keeps it from reaching users.
