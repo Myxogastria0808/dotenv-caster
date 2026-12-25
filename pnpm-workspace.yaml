@@ -1,2 +1,4 @@
 allowBuilds:
   esbuild: true
+# Refuse versions published less than 3 days ago, including transitive dependencies (minutes)
+minimumReleaseAge: 4320

@@ -7,14 +7,19 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install Nix
-        uses: cachix/install-nix-action@v32
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
         with:
           nix_path: nixpkgs=channel:nixpkgs-unstable
       - name: Test
@@ -23,4 +28,6 @@ jobs:
         run: nix develop --command bash -c "pnpm i && pnpm run build"
       - name: Typedoc
         run: nix develop --command bash -c "pnpm i && pnpm run typedoc"
-
+      # docs.yaml publishes these reports, so make sure they are still generated
+      - name: Reports
+        run: nix develop --command bash -c "pnpm run ui && pnpm run coverage && test -f html/index.html && test -f coverage/index.html"

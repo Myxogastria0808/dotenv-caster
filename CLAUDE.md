@@ -31,3 +31,6 @@ Single-package library (not a monorepo).
 ## CI/CD
 
 GitHub Actions runs tests via Nix dev shell on push to main and PRs. A separate workflow builds TypeDoc, Vitest UI reports, and coverage, then deploys to GitHub Pages.
+
+- **Renovate** automerges all updates (majors included) on Saturdays once `test` passes and the release is 7 days old. Security fixes skip the wait. pnpm also refuses versions younger than 3 days (`pnpm-workspace.yaml`).
+- **Release** (`release.yaml`): when the `version` in `package.json` on main is not on npm yet, it builds the package, waits for approval in the `npm` environment, publishes via npm trusted publishing and creates the GitHub release. To release a change, bump `version`; Renovate does so only for `peerDependencies` updates.
