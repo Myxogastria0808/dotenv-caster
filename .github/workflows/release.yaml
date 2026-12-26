@@ -4,7 +4,7 @@ name: release
 # The publish job waits for approval in the "npm" environment.
 on:
   push:
-    branches: ["main"]
+    branches: ['main']
   workflow_dispatch:
 
 permissions: {}
