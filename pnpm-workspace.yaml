@@ -1,4 +1,6 @@
 allowBuilds:
   esbuild: true
+  # the prepare script installs the hooks
+  lefthook: false
 # Refuse versions published less than 3 days ago, including transitive dependencies (minutes)
 minimumReleaseAge: 4320

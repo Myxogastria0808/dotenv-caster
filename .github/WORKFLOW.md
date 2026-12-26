@@ -5,7 +5,7 @@ Dependency updates are merged automatically. When the version in `package.json` 
 ## Flow
 
 1. [Renovate](../renovate.json) opens a pull request for an update.
-2. The [`test` workflow](workflows/test.yaml) runs the tests and the build, and generates TypeDoc and the test reports.
+2. The [`test` workflow](workflows/test.yaml) runs the tests and the build, and generates TypeDoc and the test reports. It also runs the [Git hooks](#git-hooks) on all files.
 3. Renovate merges the pull request if `test` passes. This includes major updates.
 4. On `main`, if the version in `package.json` is not on npm yet, the [`release` workflow](workflows/release.yaml) tests and builds the package, and shows the difference to the published version in its run summary.
 5. A maintainer checks the difference and approves the `npm` deployment in that run. Discord gets a message with the link when the approval is due. The workflow then publishes to npm and creates the GitHub release.
@@ -42,6 +42,21 @@ There is no waiting period for these updates. The job which can publish does not
 
 Change the version in `package.json` and push it to `main`. Then approve the release as above. Do not run `npm publish` or create the tag or the release yourself: the workflow skips a version which is already on npm.
 
+## Git hooks
+
+[lefthook](https://github.com/evilmartians/lefthook) runs these commands before every commit. They are defined in [`lefthook.yml`](../lefthook.yml).
+
+| Hook        | Runs                                                |
+| ----------- | --------------------------------------------------- |
+| `typecheck` | `pnpm run typecheck`                                |
+| `fmt`       | Prettier on the staged files, and stages the result |
+| `build`     | `pnpm run build`                                    |
+| `gitleaks`  | `gitleaks protect --staged`                         |
+
+`pnpm i` installs the hooks. gitleaks comes from the Nix dev shell, so commit from there (`nix develop` or direnv).
+
+Hooks can be skipped, and commits made on GitHub or by Renovate do not run them. So the [`lefthook` workflow](workflows/lefthook.yaml) runs them again on all files, fails if they change a file, and scans the whole history with gitleaks. It is called by the `test` workflow as the job `lefthook`.
+
 ## Setup
 
 **Trusted Publisher.** npm accepts releases from this workflow without a stored API token. Configured at <https://www.npmjs.com/package/dotenv-caster/access>:
@@ -58,7 +73,7 @@ Renaming the workflow file or the environment breaks publishing until this is ch
 
 **Environment `npm`.** Can only be used from `main`, and needs the approval of a maintainer.
 
-**Ruleset `main: require test`.** Requires `test` on an up-to-date branch, and forbids force pushes and deletion. Repository admins can bypass it.
+**Ruleset `main: require test`.** Requires `test` on an up-to-date branch, and forbids force pushes and deletion. Repository admins can bypass it. The `lefthook` job is not required by the ruleset, but Renovate does not merge while it fails.
 
 **Dependabot alerts.** Enabled, because Renovate reads them to find security fixes. Dependabot itself does not open pull requests.
 
