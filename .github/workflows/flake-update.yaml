@@ -4,7 +4,7 @@ name: flake-update
 # workflow passes on it.
 on:
   schedule:
-    - cron: "0 3 * * 3" # Wednesday 12:00 JST
+    - cron: '0 3 * * 3' # Wednesday 12:00 JST
   workflow_dispatch:
 
 permissions: {}

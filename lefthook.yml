@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    typecheck:
+      run: pnpm run typecheck
+    fmt:
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    build:
+      run: pnpm run build
+    gitleaks:
+      run: gitleaks protect --staged

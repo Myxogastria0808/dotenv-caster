@@ -14,9 +14,11 @@ dotenv-caster is a TypeScript library that converts `string | undefined` (from `
 - **Test with UI:** `pnpm run ui`
 - **Run a single test:** `pnpm vitest run --typecheck -t "test name pattern"`
 - **Generate docs:** `pnpm run typedoc`
-- **Format:** Prettier (config in `.prettierrc`)
+- **Type check:** `pnpm run typecheck`
+- **Format:** `pnpm exec prettier --write .` (config in `.prettierrc`)
+- **Git hooks:** lefthook runs the type check, Prettier, the build and gitleaks before every commit (`lefthook.yml`), and `lefthook.yaml` runs them in CI
 
-Package manager is **pnpm** (version pinned by `packageManager` in `package.json`). Nix flake provides the dev shell (nodejs + corepack).
+Package manager is **pnpm** (version pinned by `packageManager` in `package.json`). Nix flake provides the dev shell (nodejs + corepack + gitleaks).
 
 ## Architecture
 

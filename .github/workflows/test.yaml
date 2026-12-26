@@ -2,15 +2,18 @@ name: test
 
 on:
   push:
-    branches: ["main"]
+    branches: ['main']
   pull_request:
-    branches: ["main"]
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  lefthook:
+    uses: ./.github/workflows/lefthook.yaml
+
   test:
     runs-on: ubuntu-latest
     steps:

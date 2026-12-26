@@ -17,6 +17,7 @@
           packages = with pkgs; [
             nodejs
             corepack
+            gitleaks
           ];
         };
       }
